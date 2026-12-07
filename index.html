@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Privat — Cristal Adifa Andiana</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* Layar Kunci */
+    #layar-kunci {
+      background-color: #1e293b;
+      max-width: 400px;
+      width: 100%;
+      padding: 36px 28px;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid #334155;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.4);
+    }
+    .ikon-gembok {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+    #layar-kunci h1 {
+      font-size: 22px;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    #layar-kunci p {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    input[type="password"] {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background-color: #0f172a;
+      color: #ffffff;
+      font-size: 16px;
+      text-align: center;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    input[type="password"]:focus {
+      border-color: #3b82f6;
+    }
+    .btn-buka {
+      width: 100%;
+      padding: 14px;
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-buka:hover {
+      background-color: #1d4ed8;
+    }
+    #pesan-error {
+      color: #f87171;
+      font-size: 13px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    /* Isi Website Setelah Kode Benar */
+    #isi-rahasia {
+      display: none;
+      background-color: #ffffff;
+      color: #1e293b;
+      max-width: 640px;
+      width: 100%;
+      padding: 32px 24px;
+      border-radius: 20px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+    .header-privat {
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge-vip {
+      background-color: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .btn-kunci-lagi {
+      background-color: #ef4444;
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .konten-box {
+      background-color: #f8fafc;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+    .konten-box h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+    .konten-box p {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.6;
+    }
+    .link-akses {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 16px;
+      background-color: #2563eb;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LAYAR KUNCI -->
+  <div id="layar-kunci">
+    <div class="ikon-gembok">🔒</div>
+    <h1>Ruang Privat Cristal</h1>
+    <p>Halaman ini terbatas. Masukkan kode akses dari Cristal Adifa Andiana untuk membuka isinya.</p>
+    
+    <input type="password" id="input-kode" placeholder="Masukkan Kode" onkeypress="if(event.key === 'Enter') cekKode()">
+    <button class="btn-buka" onclick="cekKode()">Buka Halaman</button>
+    <p id="pesan-error">❌ Kode akses salah! Silakan periksa kembali.</p>
+  </div>
+
+  <!-- ISI HALAMAN TERKUNCI -->
+  <div id="isi-rahasia">
+    <div class="header-privat">
+      <div>
+        <span class="badge-vip">🔓 AKSES DITERIMA</span>
+        <h2 style="font-size: 20px; margin-top: 6px;">Selamat Datang di Ruang Eksklusif</h2>
+      </div>
+      <button class="btn-kunci-lagi" onclick="kunciHalaman()">Kunci Lagi</button>
+    </div>
+
+    <div class="konten-box">
+      <h3>📁 File & Materi Khusus</h3>
+      <p>Terima kasih telah menggunakan kode akses resmi. Kamu bisa mengunduh materi, template, atau melihat catatan eksklusif melalui tombol di bawah ini.</p>
+      <a href="https://google.com" target="_blank" class="link-akses">Buka Folder Materi →</a>
+    </div>
+
+    <div class="konten-box">
+      <h3>🌐 Navigasi Web Cristal</h3>
+      <p>Terhubung langsung dengan ekosistem website utama:</p>
+      <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <a href="https://codepen.io" target="_blank" class="link-akses" style="background-color: #0f172a; margin-top: 0;">Web Portofolio</a>
+        <a href="https://lynk.id" target="_blank" class="link-akses" style="background-color: #059669; margin-top: 0;">Halaman Lynk.id</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PENGATURAN KODE RAHASIA -->
+  <script>
+    // Ubah kata di dalam tanda kutip di bawah ini sesuai kode keinginanmu:
+    const KODE_RAHASIA = "CRISTAL2026";
+
+    function cekKode() {
+      const input = document.getElementById("input-kode").value;
+      const pesanError = document.getElementById("pesan-error");
+
+      if (input === KODE_RAHASIA) {
+        document.getElementById("layar-kunci").style.display = "none";
+        document.getElementById("isi-rahasia").style.display = "block";
+        pesanError.style.display = "none";
+      } else {
+        pesanError.style.display = "block";
+      }
+    }
+
+    function kunciHalaman() {
+      document.getElementById("input-kode").value = "";
+      document.getElementById("isi-rahasia").style.display = "none";
+      document.getElementById("layar-kunci").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
